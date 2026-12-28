@@ -1,0 +1,135 @@
+@import 'tailwindcss';
+@import 'tw-animate-css';
+
+@font-face {
+  font-family: 'Atkinson Hyperlegible Next';
+  src: url('./assets/font/atkinson-hyperlegible-next.woff2') format('woff2');
+  font-weight: 200 800;
+  font-display: swap;
+}
+
+/* Warna dari koleksi variabel Figma */
+:root {
+  --forest: #223f2c;
+  --champagne: #c4a466;
+  --moss: #5f8068;
+  --moss-muda: #e4ebe2;
+  --ivory: #f6f3ea;
+  --malam: #14221a;
+  --teks2: #55625a;
+  --garis: #dedacb;
+
+  --background: #fff;
+  --foreground: var(--malam);
+  --card: #fff;
+  --card-foreground: var(--malam);
+  --primary: var(--forest);
+  --primary-foreground: var(--ivory);
+  --secondary: var(--moss-muda);
+  --secondary-foreground: var(--forest);
+  --muted: var(--ivory);
+  --muted-foreground: var(--teks2);
+  --accent: var(--champagne);
+  --accent-foreground: var(--forest);
+  --border: var(--garis);
+  --ring: var(--forest);
+}
+
+@theme inline {
+  --font-sans: 'Atkinson Hyperlegible Next', system-ui, sans-serif;
+
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-border: var(--border);
+  --color-ring: var(--ring);
+  --color-moss: var(--moss);
+
+  /* Tata letak laptop mulai 1100 px, bukan 1024, supaya kartu hero tidak menimpa judul */
+  --breakpoint-lg: 68.75rem;
+
+  /* Gaya teks Figma: ukuran, tinggi baris, jarak huruf, tebal */
+  --text-hero: 4.5rem;
+  --text-hero--line-height: 4.75rem;
+  --text-hero--letter-spacing: -0.025em;
+  --text-hero--font-weight: 800;
+  --text-hero-hp: 2.5rem;
+  --text-hero-hp--line-height: 2.75rem;
+  --text-hero-hp--letter-spacing: -0.025em;
+  --text-hero-hp--font-weight: 800;
+  --text-judul: 3rem;
+  --text-judul--line-height: 3.375rem;
+  --text-judul--letter-spacing: -0.02em;
+  --text-judul--font-weight: 800;
+  --text-judul-hp: 2rem;
+  --text-judul-hp--line-height: 2.375rem;
+  --text-judul-hp--letter-spacing: -0.02em;
+  --text-judul-hp--font-weight: 800;
+  --text-judul-2: 2.5rem;
+  --text-judul-2--line-height: 2.875rem;
+  --text-judul-2--letter-spacing: -0.018em;
+  --text-judul-2--font-weight: 800;
+  --text-judul-3: 1.75rem;
+  --text-judul-3--line-height: 2.125rem;
+  --text-judul-3--letter-spacing: -0.01em;
+  --text-judul-3--font-weight: 800;
+  --text-judul-4: 1.375rem;
+  --text-judul-4--line-height: 1.875rem;
+  --text-judul-4--font-weight: 700;
+  --text-angka: 1.4375rem;
+  --text-angka--line-height: 1.875rem;
+  --text-angka--letter-spacing: -0.02em;
+  --text-angka--font-weight: 800;
+  --text-angka-hp: 1.25rem;
+  --text-angka-hp--line-height: 1.625rem;
+  --text-angka-hp--letter-spacing: -0.02em;
+  --text-angka-hp--font-weight: 800;
+  --text-besar: 1.25rem;
+  --text-besar--line-height: 1.9375rem;
+  --text-utama: 1.0625rem;
+  --text-utama--line-height: 1.625rem;
+  --text-kecil: 0.9375rem;
+  --text-kecil--line-height: 1.375rem;
+  --text-label: 1.25rem;
+  --text-label--line-height: 1.75rem;
+  --text-label--font-weight: 600;
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  html {
+    @apply scroll-smooth motion-reduce:scroll-auto;
+  }
+  body {
+    @apply bg-background text-utama text-foreground antialiased;
+  }
+  :focus-visible {
+    @apply outline-2 outline-offset-3 outline-ring;
+  }
+}
+
+/* Gradasi kartu contoh, supaya teks tetap terbaca di atas foto */
+@utility gelap {
+  background: linear-gradient(rgb(20 34 26 / 0), rgb(20 34 26 / 0.04) 36%, rgb(20 34 26 / 0.62) 62%, rgb(20 34 26 / 0.94));
+}
+
+@utility kaca {
+  border: 1px solid rgb(255 255 255 / 0.55);
+  background: rgb(246 243 234 / 0.92);
+  box-shadow: 0 8px 24px rgb(20 34 26 / 0.12);
+  @supports (backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px)) {
+    background: rgb(246 243 234 / 0.6);
+    backdrop-filter: blur(18px);
+  }
+}
