@@ -32,10 +32,15 @@ export const layanan = [
   { nama: 'Absensi', gambar: 'ikon-absen', ringkas: 'Foto, lokasi, rekap bulanan', isi: 'Absen dari HP, izin, lembur, dan rekap bulanan.', harga: 'mulai Rp5 juta' },
 ]
 
-export const contoh = [
+// Prototipe Figma untuk contoh stok dan absensi
+const PROTOTIPE_SISTEM =
+  'https://www.figma.com/proto/ql1aBNV71CFH4G3i6A77XV/Sakelar-Solution---Forest-dan-Champagne?node-id=135-1910&viewport=-788%2C105%2C0.15&t=Dc4ZAeKYlPd5mnYv-1&scaling=min-zoom&content-scaling=fixed&starting-point-node-id=135%3A1910&show-proto-sidebar=1&page-id=1%3A4'
+
+/** Tanpa `tautan`, kartu membuka WhatsApp untuk meminta contohnya. */
+export const contoh: { nama: string; gambar: string; Ikon: typeof GedungIcon; isi: string; tautan?: string }[] = [
   { nama: 'Company profile', gambar: 'profil', Ikon: GedungIcon, isi: 'Produk, cerita usaha, dan kontak.' },
-  { nama: 'Stok toko bangunan', gambar: 'stok', Ikon: PackageIcon, isi: 'Barang yang perlu dipesan hari ini.' },
-  { nama: 'Absensi karyawan', gambar: 'absensi', Ikon: UserCheckIcon, isi: 'Foto, lokasi, dan rekap bulanan.' },
+  { nama: 'Stok toko bangunan', gambar: 'stok', Ikon: PackageIcon, isi: 'Barang yang perlu dipesan hari ini.', tautan: PROTOTIPE_SISTEM },
+  { nama: 'Absensi karyawan', gambar: 'absensi', Ikon: UserCheckIcon, isi: 'Foto, lokasi, dan rekap bulanan.', tautan: PROTOTIPE_SISTEM },
 ]
 
 export const pembayaran = [

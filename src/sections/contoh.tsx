@@ -30,10 +30,10 @@ export function Contoh() {
       </div>
 
       <ul className="grid gap-2.5 md:grid-cols-3 lg:gap-3.5">
-        {contoh.map(({ nama, gambar, Ikon, isi }) => (
+        {contoh.map(({ nama, gambar, Ikon, isi, tautan }) => (
           <li key={nama}>
             <a
-              href={wa(`Halo Sakelar Solution, saya ingin melihat contoh ${nama}.`)}
+              href={tautan ?? wa(`Halo Sakelar Solution, saya ingin melihat contoh ${nama}.`)}
               target="_blank"
               rel="noopener noreferrer"
               className="relative flex h-90 flex-col justify-end gap-4 overflow-hidden rounded-2xl bg-foreground px-5.5 pt-6 pb-6.5 text-primary-foreground md:h-117"
