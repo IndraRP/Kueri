@@ -7,7 +7,7 @@ import { PESAN, wa } from '@/lib/konten'
 
 export function Ajakan() {
   return (
-    <Panel id="hubungi" className="pt-14 lg:h-[640px] lg:pt-21 lg:pb-0">
+    <Panel id="hubungi" className="pt-14 lg:h-[640px] lg:overflow-visible lg:pt-21 lg:pb-0">
       <div className="relative z-10">
         <Badge>Hubungi kami</Badge>
         <h2 className="mt-3.5 text-hero-hp lg:mt-5 lg:text-hero">
@@ -23,7 +23,7 @@ export function Ajakan() {
         </TombolWa>
       </div>
 
-      <LatarFoto gambar="ajakan" kabut={kabut} lebar="873px" posisi="lg:left-[535px] lg:w-[873px]" className="mt-6 flex h-75 items-end p-2 lg:mt-0 lg:h-auto lg:px-10 lg:pb-8 xl:px-18">
+      <LatarFoto gambar="ajakan" kabut={kabut} lebar="calc(50vw + 169px)" posisi="lg:left-[535px]" className="mt-6 flex h-75 items-end p-2 lg:mt-0 lg:-bottom-4 lg:h-auto lg:px-10 lg:pb-12 xl:px-18">
         <footer className="kaca relative w-full rounded-[14px] px-[18px] pt-4 pb-3 lg:flex lg:items-center lg:justify-between lg:rounded-full lg:py-[12px] lg:pr-8 lg:pl-7">
           <Logo className="text-[40px] lg:text-[48px]" />
           <div className="mt-1 flex flex-wrap items-center gap-x-7 pt-1 lg:mt-0 lg:gap-x-9 lg:pt-0 lg:font-semibold">

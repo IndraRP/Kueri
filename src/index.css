@@ -19,9 +19,9 @@
   --teks2: #55625a;
   --garis: #dedacb;
 
-  --background: #fff;
+  --background: var(--ivory);
   --foreground: var(--malam);
-  --card: #fff;
+  --card: var(--ivory);
   --card-foreground: var(--malam);
   --primary: var(--forest);
   --primary-foreground: var(--ivory);
@@ -112,7 +112,8 @@
     @apply scroll-smooth motion-reduce:scroll-auto;
   }
   body {
-    @apply bg-background text-utama text-foreground antialiased;
+    /* overflow-x-clip: foto latar yang menembus ke tepi kanan tidak memunculkan gulir ke samping */
+    @apply overflow-x-clip bg-background text-utama text-foreground antialiased;
   }
   :focus-visible {
     @apply outline-2 outline-offset-3 outline-ring;
@@ -131,5 +132,61 @@
   @supports (backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px)) {
     background: rgb(246 243 234 / 0.6);
     backdrop-filter: blur(18px);
+  }
+}
+
+/*
+ * Foto hero berlapis (FotoTirai). Kotaknya mengikuti object-fit: cover dengan rasio berkas,
+ * supaya lapisan gudang jatuh tepat di atas foto hero di semua ukuran layar.
+ * Berkas laptop dipakai mulai 48rem, sama dengan <source media> di Gambar.
+ */
+.foto-tirai {
+  position: absolute;
+  inset: 0;
+  container-type: size;
+}
+.foto-tirai-isi {
+  --rasio: var(--rasio-hp);
+  --tepi: var(--tepi-hp);
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: max(100cqw, 100cqh * var(--rasio));
+  aspect-ratio: var(--rasio);
+  translate: -50% -50%;
+}
+@media (min-width: 48rem) {
+  .foto-tirai-isi {
+    --rasio: var(--rasio-l);
+    --tepi: var(--tepi-l);
+  }
+}
+/* Bayangan gudang jatuh ke nota, mengikuti tepi yang bergerak; lebarnya sebanding bayangan di foto hero */
+.tirai {
+  position: absolute;
+  inset: 0 0 0 var(--tepi);
+  filter: drop-shadow(1.2cqw 0 2.4cqw rgb(20 34 26 / 0.5));
+}
+.foto-tirai[data-tahap='muat'] .foto-tirai-isi {
+  opacity: 0;
+}
+.foto-tirai[data-tahap='jalan'] .foto-tirai-isi {
+  animation: tirai-muncul 300ms ease-out both;
+}
+/* Gudang penuh tampil 600 ms, lalu tepinya mundur 700 ms dengan ease out, seperti di Figma */
+.foto-tirai[data-tahap='jalan'] .tirai img {
+  animation: tirai-buka 700ms cubic-bezier(0, 0, 0.58, 1) 600ms both;
+}
+@keyframes tirai-muncul {
+  from {
+    opacity: 0;
+  }
+}
+@keyframes tirai-buka {
+  from {
+    clip-path: inset(0 0 0 0);
+  }
+  to {
+    clip-path: inset(0 100% 0 0);
   }
 }

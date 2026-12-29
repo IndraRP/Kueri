@@ -1,5 +1,6 @@
 import type { ComponentProps, ReactNode } from 'react'
 import { Badge } from '@/components/ui/badge'
+import { FotoTirai, type Tirai } from '@/components/foto-tirai'
 import { Gambar } from '@/components/gambar'
 import { cn } from '@/lib/utils'
 
@@ -24,8 +25,10 @@ export function Pengantar({ label, judul, className, children }: { label: string
 
 type LatarProps = {
   gambar: string
+  /** Lapisan pembuka di atas foto, lihat FotoTirai */
+  tirai?: Tirai
   kabut: string
-  /** Lebar dan letak foto di dalam panel laptop */
+  /** Lebar foto di laptop, dari tepi kirinya sampai tepi kanan layar */
   lebar: string
   posisi: string
   className?: string
@@ -33,17 +36,27 @@ type LatarProps = {
   children?: ReactNode
 }
 
-/** Foto di dalam bingkai pada HP, menjadi latar panel dengan kabut gading pada laptop. */
-export function LatarFoto({ gambar, kabut, lebar, posisi, className, prioritas, children }: LatarProps) {
+/**
+ * Foto di dalam bingkai pada HP, menjadi latar panel dengan kabut gading pada laptop.
+ * Di laptop foto menembus celah panel sampai tepi kanan layar, juga saat layar lebih lebar dari 1440 px.
+ */
+export function LatarFoto({ gambar, tirai, kabut, lebar, posisi, className, prioritas, children }: LatarProps) {
   return (
-    <div className={cn('relative overflow-hidden rounded-[10px] lg:absolute lg:inset-0 lg:rounded-none', className)}>
-      <Gambar
-        nama={gambar}
-        lebar={lebar}
-        loading={prioritas ? 'eager' : 'lazy'}
-        fetchPriority={prioritas ? 'high' : undefined}
-        className={cn('absolute inset-0 size-full object-cover', posisi)}
-      />
+    <div className={cn('relative overflow-hidden rounded-[10px] lg:absolute lg:inset-0 lg:overflow-visible lg:rounded-none', className)}>
+      {/* Pembungkus yang direntangkan, karena img dengan left dan right tetap memakai lebar aslinya */}
+      <div className={cn('absolute inset-0 overflow-hidden lg:-right-[calc(1rem+max(0px,50vw-720px))]', posisi)}>
+        {tirai ? (
+          <FotoTirai gambar={gambar} tirai={tirai} lebar={lebar} prioritas={prioritas} />
+        ) : (
+          <Gambar
+            nama={gambar}
+            lebar={lebar}
+            loading={prioritas ? 'eager' : 'lazy'}
+            fetchPriority={prioritas ? 'high' : undefined}
+            className="absolute inset-0 size-full object-cover"
+          />
+        )}
+      </div>
       <img src={kabut} alt="" loading="lazy" className="absolute top-0 left-0 hidden h-full w-[1408px] max-w-none lg:block" />
       {children}
     </div>

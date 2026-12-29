@@ -5,7 +5,7 @@ import { langkah, pembayaran } from '@/lib/konten'
 
 export function CaraKerja() {
   return (
-    <Panel id="cara-kerja" className="lg:flex lg:h-[740px] lg:items-center lg:py-0">
+    <Panel id="cara-kerja" className="lg:flex lg:h-[740px] lg:items-center lg:overflow-visible lg:py-0">
       <div className="relative z-10 lg:w-[480px]">
         <Pengantar
           label="Cara kerja"
@@ -23,7 +23,7 @@ export function CaraKerja() {
         <KotakFakta isi={pembayaran} className="grid-cols-3" />
       </div>
 
-      <LatarFoto gambar="meja" kabut={kabut} lebar="928px" posisi="lg:left-[480px] lg:w-[928px]" className="mt-2.5 px-2 pt-18 pb-2 lg:mt-0 lg:p-0">
+      <LatarFoto gambar="meja" kabut={kabut} lebar="calc(50vw + 224px)" posisi="lg:left-[480px]" className="mt-2.5 px-2 pt-18 pb-2 lg:mt-0 lg:p-0">
         <ol className="relative flex flex-col gap-2 lg:absolute lg:top-[114px] lg:right-13 lg:w-[min(640px,50%)] lg:gap-[17px]">
           {langkah.map(({ nama, isi }, i) => (
             <li
