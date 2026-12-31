@@ -8,17 +8,17 @@ export function Tentang() {
       <Pengantar
         judul={
           <>
-            Dikerjakan langsung oleh <span className="text-moss">kami berdua</span>
+            Didampingi oleh <span className="text-moss">tim inti kami</span>
           </>
         }
         className="lg:mb-0"
       >
-        Anda bicara dengan orang yang mengerjakan, dari obrolan pertama sampai sistemnya dipakai.
+        Setiap proyek diawasi langsung oleh pimpinan tim, memastikan arah dan kualitas terjaga dari diskusi awal hingga sistem siap digunakan.
       </Pengantar>
 
       <ul className="flex flex-col gap-3 lg:gap-4">
-        <Orang nama="Gavril" tugas="Desain dan komunikasi dengan Anda" lapisan="bg-primary/45" />
-        <Orang nama="Indra" tugas="Sistem, database, dan server" lapisan="bg-accent/50" balik />
+        <Orang nama="Indra" tugas="System & Infrastructure Lead" lapisan="bg-accent/50" balik />
+        <Orang nama="Gavril" tugas="Design & Client Relations Lead" lapisan="bg-primary/45" />
       </ul>
     </Panel>
   )

@@ -8,6 +8,7 @@ export function Ajakan() {
   return (
     <Panel id="hubungi" className="pt-14 lg:h-[640px] lg:overflow-visible lg:pt-21 lg:pb-0">
       <div className="relative z-10">
+<<<<<<< HEAD
         <h2 className="mt-3.5 text-hero lg:mt-5">
           Mulai dari
           <br />
@@ -17,6 +18,13 @@ export function Ajakan() {
           Ceritakan satu hal yang paling sering bikin repot di usaha Anda.
         </p>
         <TombolWa pesan={PESAN.umum}>
+=======
+        <h2 className="mt-3.5 text-hero-hp lg:mt-5 lg:text-hero">
+          Mulai dari<br />ngobrol, <span className="text-moss">gratis.</span>
+        </h2>
+        <p className="mt-3 mb-5.5 text-muted-foreground lg:mt-4.5 lg:mb-7.5 lg:w-[470px] lg:text-besar">Ceritakan satu hal yang paling sering bikin repot di usaha Anda.</p>
+        <TombolWa pesan={PESAN.umum} className="w-full md:w-auto">
+>>>>>>> d922e782cf30e53e3621f1625288528ee8e5c5b6
           Ngobrol lewat WhatsApp
         </TombolWa>
       </div>
@@ -29,7 +37,9 @@ export function Ajakan() {
               WhatsApp
             </a>
             {/* Jadikan tautan setelah akun Instagram dibuat */}
-            <span className="py-2.5 font-semibold">Instagram</span>
+            <a href="https://www.instagram.com/sakelarsolution/" target="_blank">
+              <span className="py-2.5 font-semibold">Instagram</span>
+            </a>
             <span className="max-lg:w-full max-lg:pt-1">Malang Raya, Jawa Timur</span>
           </div>
         </footer>
