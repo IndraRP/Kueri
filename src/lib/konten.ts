@@ -2,7 +2,7 @@ import { PackageIcon, UserCheckIcon } from 'lucide-react'
 import { GedungIcon } from '@/components/ikon'
 
 // Isi nomor WhatsApp bisnis, contoh '6281234567890'. Selama kosong, WhatsApp meminta pengunjung memilih kontak sendiri.
-const NOMOR_WA = ''
+const NOMOR_WA = '6281770045507'
 
 export const wa = (pesan: string) => `https://wa.me/${NOMOR_WA}?text=${encodeURIComponent(pesan)}`
 
@@ -27,9 +27,9 @@ export const fakta = [
 ]
 
 export const layanan = [
-  { nama: 'Website', gambar: 'ikon-web', ringkas: 'Profil, katalog, dan booking', isi: 'Profil usaha, katalog, atau booking lewat WhatsApp.', harga: 'Rp2–7 juta' },
-  { nama: 'Stok gudang', gambar: 'ikon-stok', ringkas: 'Masuk, keluar, dan selisih', isi: 'Barang masuk, keluar, dan selisih tercatat di satu tempat.', harga: 'mulai Rp8 juta' },
-  { nama: 'Absensi', gambar: 'ikon-absen', ringkas: 'Foto, lokasi, rekap bulanan', isi: 'Absen dari HP, izin, lembur, dan rekap bulanan.', harga: 'mulai Rp5 juta' },
+  { nama: 'Company Profile', gambar: 'ikon-web', ringkas: 'Company Profile, katalog, dan booking', isi: 'Company Profile, katalog, atau booking.', harga: 'Rp2–7 juta' },
+  { nama: 'Management Karyawan', gambar: 'ikon-absen', ringkas: 'Foto, lokasi, rekap bulanan', isi: 'Absen dari HP, izin, lembur, dan rekap bulanan.', harga: 'mulai Rp4 juta' },
+  { nama: 'Management System', gambar: 'ikon-stok', ringkas: 'Company profile, manajemen gudang & transaksi', isi: 'Catat arus barang masuk, keluar, dan selisih stok dalam satu sistem praktis.', harga: 'mulai Rp8 juta' },
 ]
 
 // Prototipe Figma untuk contoh stok dan absensi
@@ -38,9 +38,7 @@ const PROTOTIPE_SISTEM =
 
 /** Tanpa `tautan`, kartu membuka WhatsApp untuk meminta contohnya. */
 export const contoh: { nama: string; gambar: string; Ikon: typeof GedungIcon; isi: string; tautan?: string }[] = [
-  { nama: 'Company profile', gambar: 'profil', Ikon: GedungIcon, isi: 'Produk, cerita usaha, dan kontak.' },
-  { nama: 'Stok toko bangunan', gambar: 'stok', Ikon: PackageIcon, isi: 'Barang yang perlu dipesan hari ini.', tautan: PROTOTIPE_SISTEM },
-  { nama: 'Absensi karyawan', gambar: 'absensi', Ikon: UserCheckIcon, isi: 'Foto, lokasi, dan rekap bulanan.', tautan: PROTOTIPE_SISTEM },
+  {nama: 'Company Profile',gambar: 'profil',Ikon: GedungIcon,isi: 'Katalog produk, profil usaha, hingga alur booking.'},{ nama: 'Management Karyawan', gambar: 'absensi', Ikon: UserCheckIcon, isi: 'Absen foto & lokasi dari HP, izin, hingga rekap bulanan.', tautan: PROTOTIPE_SISTEM },{ nama: 'Management System', gambar: 'stok', Ikon: PackageIcon, isi: 'Arus barang masuk, keluar, dan transaksi dalam satu tempat.', tautan: PROTOTIPE_SISTEM },
 ]
 
 export const pembayaran = [
@@ -62,10 +60,10 @@ export const langkah = [
  * `warna` menyambung bagian bawah gambarnya, `teks` hanya untuk latar terang.
  */
 export const proyek: { nama: string; gambar: string; warna: string; teks?: string; isi: string }[] = [
-  { nama: 'Rajut Wijaya', gambar: 'rajut', warna: '#060b18', isi: 'Situs organisasi mahasiswa, oleh Gavril.' },
-  { nama: 'Kampung Budaya', gambar: 'kampung', warna: '#3c090c', isi: 'Situs acara kampus, oleh Gavril.' },
-  { nama: 'Terra', gambar: 'terra', warna: '#5e745d', isi: 'Desain situs lingkungan, oleh Gavril.' },
-  { nama: 'Management Gudang', gambar: 'scan', warna: '#ffde59', teks: '#0b1d68', isi: 'Scan Logistik, gudang dengan barcode, oleh Indra.' },
-  { nama: 'BarberinAja', gambar: 'barber', warna: '#18191b', isi: 'Aplikasi booking barbershop, oleh Indra.' },
-  { nama: 'TopUp Kingdom', gambar: 'topup', warna: '#051b0c', isi: 'Layanan top up, oleh Indra.' },
+  { nama: 'Rajut Wijaya', gambar: 'rajut', warna: '#060b18', isi: 'Website profil dan informasi untuk organisasi mahasiswa.' },
+  { nama: 'Kampung Budaya', gambar: 'kampung', warna: '#3c090c', isi: 'Website publikasi dan informasi acara budaya kampus.' },
+  { nama: 'Terra', gambar: 'terra', warna: '#5e745d', isi: 'Desain antarmuka website bertema lingkungan.'},
+  { nama: 'Management Gudang', gambar: 'scan', warna: '#ffde59', teks: '#0b1d68', isi: 'Sistem manajemen gudang berbasis barcode (Scan Logistik).' },
+  { nama: 'BarberinAja', gambar: 'barber', warna: '#18191b', isi: 'Aplikasi pemesanan jadwal dan layanan barbershop.'},
+  { nama: 'TopUp Kingdom', gambar: 'topup', warna: '#051b0c', isi: 'Platform transaksi dan layanan top up digital.'},
 ]
