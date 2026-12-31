@@ -1,4 +1,4 @@
-# Sakelar Solution, landing page
+# Kueri Solution, landing page
 
 React 19, Vite, TypeScript, Tailwind CSS 4, dan shadcn/ui. Desainnya ada di Figma, halaman "Website company profile" (Beranda laptop dan Beranda HP).
 

@@ -1,5 +1,5 @@
-import { ClockIcon, FileTextIcon, FilmIcon, PackageIcon, ScanLineIcon, Table2Icon, UserCheckIcon, UserIcon } from 'lucide-react'
-import { DaunIcon, GedungIcon, TokoIcon } from '@/components/ikon'
+import { PackageIcon, UserCheckIcon } from 'lucide-react'
+import { GedungIcon } from '@/components/ikon'
 
 // Isi nomor WhatsApp bisnis, contoh '6281234567890'. Selama kosong, WhatsApp meminta pengunjung memilih kontak sendiri.
 const NOMOR_WA = ''
@@ -7,9 +7,9 @@ const NOMOR_WA = ''
 export const wa = (pesan: string) => `https://wa.me/${NOMOR_WA}?text=${encodeURIComponent(pesan)}`
 
 export const PESAN = {
-  umum: 'Halo Sakelar Solution, saya ingin ngobrol soal kebutuhan usaha saya.',
-  harga: 'Halo Sakelar Solution, saya ingin tanya harga. Yang saya butuhkan: ',
-  contoh: 'Halo Sakelar Solution, saya ingin dibuatkan sistem seperti di contoh. Usaha saya: ',
+  umum: 'Halo Kueri Solution, saya ingin ngobrol soal kebutuhan usaha saya.',
+  harga: 'Halo Kueri Solution, saya ingin tanya harga. Yang saya butuhkan: ',
+  contoh: 'Halo Kueri Solution, saya ingin dibuatkan sistem seperti di contoh. Usaha saya: ',
 }
 
 export const menu = [
@@ -57,14 +57,15 @@ export const langkah = [
   { nama: 'Dipakai', isi: 'Pindah ke domain Anda, lengkap dengan video panduan.' },
 ]
 
-export const proyek = [
-  { nama: 'Kampung Budaya UB 2026', Ikon: Table2Icon, isi: 'Situs acara kampus, oleh Gavril.' },
-  { nama: 'ScanLogistik', Ikon: ScanLineIcon, isi: 'Sistem gudang dengan barcode, oleh Indra.' },
-  { nama: 'Barberinaja', Ikon: ClockIcon, isi: 'Aplikasi booking barbershop, oleh Indra.' },
-  { nama: 'Rajut Wijaya', Ikon: UserIcon, isi: 'Situs organisasi mahasiswa, oleh Gavril.' },
-  { nama: 'WiCafe', Ikon: FileTextIcon, isi: 'Sistem kasir kafe dan laporannya, oleh Indra.' },
-  { nama: 'Procella', Ikon: PackageIcon, isi: 'Konsep toko online furnitur, oleh Gavril.' },
-  { nama: 'Terra', Ikon: DaunIcon, isi: 'Desain situs lingkungan, oleh Gavril.' },
-  { nama: 'Friendchise', Ikon: TokoIcon, isi: 'Situs cari waralaba, oleh Indra.' },
-  { nama: 'Flickora', Ikon: FilmIcon, isi: 'Aplikasi info film dan bioskop, oleh Indra.' },
+/**
+ * Urutan dan isi mengikuti Figma. `gambar` dipakai untuk proyek-<gambar> dan logo-<gambar>;
+ * `warna` menyambung bagian bawah gambarnya, `teks` hanya untuk latar terang.
+ */
+export const proyek: { nama: string; gambar: string; warna: string; teks?: string; isi: string }[] = [
+  { nama: 'Rajut Wijaya', gambar: 'rajut', warna: '#060b18', isi: 'Situs organisasi mahasiswa, oleh Gavril.' },
+  { nama: 'Kampung Budaya', gambar: 'kampung', warna: '#3c090c', isi: 'Situs acara kampus, oleh Gavril.' },
+  { nama: 'Terra', gambar: 'terra', warna: '#5e745d', isi: 'Desain situs lingkungan, oleh Gavril.' },
+  { nama: 'Management Gudang', gambar: 'scan', warna: '#ffde59', teks: '#0b1d68', isi: 'Scan Logistik, gudang dengan barcode, oleh Indra.' },
+  { nama: 'BarberinAja', gambar: 'barber', warna: '#18191b', isi: 'Aplikasi booking barbershop, oleh Indra.' },
+  { nama: 'TopUp Kingdom', gambar: 'topup', warna: '#051b0c', isi: 'Layanan top up, oleh Indra.' },
 ]

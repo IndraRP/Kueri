@@ -9,13 +9,13 @@ const buttonVariants = cva(
     variants: {
       variant: {
         default:
-          "justify-between rounded-l-[3px] rounded-r-[30px] bg-primary text-primary-foreground hover:bg-primary/90",
+          "group relative justify-between overflow-hidden rounded-full bg-primary text-primary-foreground duration-600 hover:text-foreground",
         link: "relative border-b-[1.5px] after:absolute after:inset-x-0 after:-inset-y-1.5 border-primary text-primary hover:border-accent",
         ghost: "justify-center rounded-full hover:bg-secondary",
       },
       size: {
-        default: "h-15 gap-5 pr-2 pl-6 text-label",
-        sm: "h-12 gap-4 pr-[6.4px] pl-[19.2px] text-base font-semibold",
+        default: "h-15 gap-3.25 pl-6 text-label",
+        sm: "h-12 gap-3 pl-5 text-base font-semibold",
         link: "py-1 text-utama font-semibold lg:pt-2 lg:pb-1.5 lg:text-label",
         icon: "size-11",
       },

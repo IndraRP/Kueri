@@ -9,7 +9,6 @@ export function Layanan() {
   return (
     <Panel id="layanan" className="lg:grid lg:grid-cols-[440fr_760fr] lg:grid-rows-[1fr_auto_auto_1fr] lg:gap-x-16">
       <Pengantar
-        label="Layanan dan harga"
         judul={
           <>
             Tiga hal yang

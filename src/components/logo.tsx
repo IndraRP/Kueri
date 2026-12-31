@@ -5,9 +5,9 @@ import { cn } from '@/lib/utils'
 export function Logo({ className }: { className?: string }) {
   return (
     <span className={cn('flex items-center gap-[0.219em]', className)}>
-      <img src={simbol} alt="" width="56" height="56" className="size-[0.875em]" />
+      <img src={simbol} alt="" width="45" height="45" className="size-[0.875em]" />
       <span className="text-[0.5625em] leading-[calc(8/9)] font-extrabold tracking-[-0.018em]">
-        Sakelar
+        Kueri
         <br />
         Solution
       </span>

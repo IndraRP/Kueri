@@ -4,7 +4,6 @@ import { Gambar } from '@/components/gambar'
 import { KotakFakta } from '@/components/kotak-fakta'
 import { LatarFoto } from '@/components/panel'
 import { TombolWa } from '@/components/tombol-wa'
-import { Badge } from '@/components/ui/badge'
 import { Button } from '@/components/ui/button'
 import { fakta, layanan, PESAN } from '@/lib/konten'
 import { cn } from '@/lib/utils'
@@ -26,15 +25,10 @@ const TIRAI: Tirai = {
 
 export function Hero() {
   return (
-    <section id="beranda" className="p-2 lg:px-4 lg:pt-0">
+    <section id="beranda" className="p-2 lg:px-4 lg:pt-0 lg:pb-4">
       <div className="relative flex flex-col gap-6 overflow-hidden rounded-[14px] bg-muted pt-23 pb-3 lg:h-[836px] lg:overflow-visible lg:rounded-none lg:p-0">
-        <div className="relative z-10 px-4 lg:absolute lg:top-[182px] lg:left-10 lg:p-0 xl:left-18">
-          <Badge>
-            <span className="lg:hidden">Untuk&nbsp;</span>
-            <span className="max-lg:hidden">Website dan sistem untuk&nbsp;</span>
-            usaha di Malang Raya
-          </Badge>
-          <h1 className="mt-3 text-hero-hp lg:mt-5.5 lg:text-hero">
+        <div className="relative z-10 px-4 lg:absolute lg:top-[276px] lg:left-10 lg:p-0 xl:left-18">
+          <h1 className="mt-3 text-hero-hp lg:mt-0 lg:text-hero">
             Pindah dari nota
             <br />
             ke <span className="text-moss">sistem.</span>

@@ -12,6 +12,7 @@
 :root {
   --forest: #223f2c;
   --champagne: #c4a466;
+  --champagne-muda: #f0e6cd;
   --moss: #5f8068;
   --moss-muda: #e4ebe2;
   --ivory: #f6f3ea;
@@ -53,6 +54,7 @@
   --color-border: var(--border);
   --color-ring: var(--ring);
   --color-moss: var(--moss);
+  --color-champagne-muda: var(--champagne-muda);
 
   /* Tata letak laptop mulai 1100 px, bukan 1024, supaya kartu hero tidak menimpa judul */
   --breakpoint-lg: 68.75rem;

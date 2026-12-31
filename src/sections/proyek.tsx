@@ -1,12 +1,12 @@
 import { useCallback, useEffect, useRef, useState, type PointerEvent } from 'react'
 import Autoplay from 'embla-carousel-autoplay'
 import { Panel, Pengantar } from '@/components/panel'
-import { Card } from '@/components/ui/card'
+import { Gambar } from '@/components/gambar'
 import { Carousel, CarouselContent, CarouselItem, type CarouselApi } from '@/components/ui/carousel'
 import { proyek } from '@/lib/konten'
 import { cn } from '@/lib/utils'
 
-const OPSI = { loop: true, breakpoints: { '(min-width: 48rem)': { slidesToScroll: 3 } } }
+const OPSI = { align: 'start' as const, loop: true, breakpoints: { '(min-width: 48rem)': { slidesToScroll: 3 } } }
 
 export function Proyek() {
   const [api, setApi] = useState<CarouselApi>()
@@ -48,7 +48,6 @@ export function Proyek() {
   return (
     <Panel id="proyek" className="lg:grid lg:grid-cols-[400fr_838fr] lg:items-center lg:gap-6.5 lg:pb-13">
       <Pengantar
-        label="Proyek kami"
         judul={
           <>
             Yang sudah <span className="text-moss">kami buat</span>
@@ -61,18 +60,22 @@ export function Proyek() {
 
       <Carousel opts={OPSI} plugins={plugins} setApi={setApi} aria-label="Proyek kami" className="min-w-0">
         <CarouselContent className="-ml-2.5 cursor-grab active:cursor-grabbing lg:-ml-3.5">
-          {proyek.map(({ nama, Ikon, isi }) => (
-            <CarouselItem key={nama} className="pl-2.5 md:basis-1/3 lg:pl-3.5">
-              <Card onPointerEnter={sorot(true)} onPointerLeave={sorot(false)} className="relative flex h-75 flex-col justify-end gap-4 rounded-2xl bg-secondary px-5.5 pb-6.5 select-none md:h-117">
-                <span className="absolute top-[23px] left-[21px] text-kecil text-muted-foreground">Gambar menyusul</span>
-                <span className="grid size-14 place-items-center rounded-full bg-card text-primary">
-                  <Ikon className="size-7" />
-                </span>
-                <div>
+          {proyek.map(({ nama, gambar, warna, teks, isi }) => (
+            // Di HP kartu tetap 270 px seperti laptop (280 dikurangi celah), kartu sebelahnya terlihat sedikit
+            <CarouselItem key={nama} className="basis-[280px] pl-2.5 md:basis-1/3 lg:pl-3.5">
+              <article
+                onPointerEnter={sorot(true)}
+                onPointerLeave={sorot(false)}
+                style={{ backgroundColor: warna, color: teks }}
+                className="relative flex h-117 flex-col justify-end gap-4 overflow-hidden rounded-2xl px-5.5 pt-6 pb-6.5 text-primary-foreground select-none"
+              >
+                <Gambar nama={`proyek-${gambar}`} lebar="270px" draggable={false} className="absolute inset-x-0 top-0 w-full" />
+                <Gambar nama={`logo-${gambar}`} lebar="56px" draggable={false} className="relative size-14 rounded-full" />
+                <div className="relative">
                   <h3 className="text-judul-4">{nama}</h3>
                   <p className="mt-1.5">{isi}</p>
                 </div>
-              </Card>
+              </article>
             </CarouselItem>
           ))}
         </CarouselContent>

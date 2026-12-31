@@ -2,14 +2,12 @@ import kabut from '@/assets/gambar/kabut-ajakan.webp'
 import { Logo } from '@/components/logo'
 import { LatarFoto, Panel } from '@/components/panel'
 import { TombolWa } from '@/components/tombol-wa'
-import { Badge } from '@/components/ui/badge'
 import { PESAN, wa } from '@/lib/konten'
 
 export function Ajakan() {
   return (
     <Panel id="hubungi" className="pt-14 lg:h-[640px] lg:overflow-visible lg:pt-21 lg:pb-0">
       <div className="relative z-10">
-        <Badge>Hubungi kami</Badge>
         <h2 className="mt-3.5 text-hero-hp lg:mt-5 lg:text-hero">
           Mulai dari
           <br />

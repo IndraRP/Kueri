@@ -25,7 +25,7 @@ export function Navigasi() {
           lewat ? 'h-15 pr-3.5 pl-6 lg:h-19' : 'max-lg:kaca max-lg:mx-5 max-lg:mt-5 max-lg:h-14 max-lg:rounded-full max-lg:pr-2 max-lg:pl-4 lg:h-31 lg:pt-5',
         )}
       >
-        <a href="#beranda" aria-label="Sakelar Solution, ke atas" className="py-1">
+        <a href="#beranda" aria-label="Kueri Solution, ke atas" className="py-1">
           <Logo className={cn('text-[36px]', lewat ? 'lg:text-[42px]' : 'lg:text-[52px]')} />
         </a>
         <nav aria-label="Utama" className={cn('hidden gap-8 lg:flex', !lewat && 'kaca rounded-full px-7.5 py-1')}>
