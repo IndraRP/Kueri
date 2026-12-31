@@ -19,7 +19,7 @@ export function Contoh() {
           Tiga sistem ini kami buat sendiri sebagai contoh. Nama usaha dan datanya karangan.
         </Pengantar>
         <div className="mb-5.5 flex flex-wrap items-center gap-6.5 lg:mb-0">
-          <TombolWa pesan={PESAN.contoh} className="w-full md:w-auto">
+          <TombolWa pesan={PESAN.contoh}>
             Minta dibuatkan
           </TombolWa>
           <Button asChild variant="link" size="link" className="max-md:hidden">

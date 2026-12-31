@@ -14,7 +14,7 @@ const buttonVariants = cva(
         ghost: "justify-center rounded-full hover:bg-secondary",
       },
       size: {
-        default: "h-15 gap-3.25 pl-6 text-label",
+        default: "h-[3em] gap-2.5 pl-4.5 text-[0.9375rem] font-semibold lg:gap-3.25 lg:pl-6 lg:text-label",
         sm: "h-12 gap-3 pl-5 text-base font-semibold",
         link: "py-1 text-utama font-semibold lg:pt-2 lg:pb-1.5 lg:text-label",
         icon: "size-11",

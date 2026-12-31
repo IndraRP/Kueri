@@ -40,7 +40,7 @@ function Orang({ nama, tugas, lapisan, balik }: { nama: string; tugas: string; l
         {nama[0]}
       </span>
       <div className="kaca relative flex-1 rounded-[14px] px-3.5 py-[11px] lg:px-6 lg:py-5">
-        <h3 className="text-judul-3 lg:text-judul-2">{nama}</h3>
+        <h3 className="text-judul-2">{nama}</h3>
         <p className="mt-0.5 lg:mt-1 lg:text-besar">{tugas}</p>
       </div>
     </li>

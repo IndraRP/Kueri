@@ -8,7 +8,7 @@ export function Ajakan() {
   return (
     <Panel id="hubungi" className="pt-14 lg:h-[640px] lg:overflow-visible lg:pt-21 lg:pb-0">
       <div className="relative z-10">
-        <h2 className="mt-3.5 text-hero-hp lg:mt-5 lg:text-hero">
+        <h2 className="mt-3.5 text-hero lg:mt-5">
           Mulai dari
           <br />
           ngobrol, <span className="text-moss">gratis.</span>
@@ -16,7 +16,7 @@ export function Ajakan() {
         <p className="mt-3 mb-5.5 text-muted-foreground lg:mt-4.5 lg:mb-7.5 lg:w-[470px] lg:text-besar">
           Ceritakan satu hal yang paling sering bikin repot di usaha Anda.
         </p>
-        <TombolWa pesan={PESAN.umum} className="w-full md:w-auto">
+        <TombolWa pesan={PESAN.umum}>
           Ngobrol lewat WhatsApp
         </TombolWa>
       </div>

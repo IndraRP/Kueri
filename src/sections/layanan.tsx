@@ -39,7 +39,7 @@ export function Layanan() {
         ))}
       </ul>
 
-      <TombolWa pesan={PESAN.harga} className="mt-4 mb-2 w-full md:w-auto lg:row-start-3 lg:my-0 lg:justify-self-start">
+      <TombolWa pesan={PESAN.harga} className="mt-4 mb-2 lg:row-start-3 lg:my-0 lg:justify-self-start">
         Tanya harga<span className="max-md:hidden"> lewat WhatsApp</span>
       </TombolWa>
     </Panel>

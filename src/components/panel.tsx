@@ -15,7 +15,7 @@ export function Panel({ id, className, ...props }: ComponentProps<'div'>) {
 export function Pengantar({ judul, className, children }: { judul: ReactNode; className?: string; children: ReactNode }) {
   return (
     <div className={cn('mb-5.5', className)}>
-      <h2 className="mt-3.5 text-judul-hp lg:mt-5 lg:text-judul">{judul}</h2>
+      <h2 className="mt-3.5 text-judul lg:mt-5">{judul}</h2>
       <p className="mt-3 text-muted-foreground lg:mt-4 lg:text-besar">{children}</p>
     </div>
   )

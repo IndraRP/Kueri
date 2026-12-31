@@ -28,7 +28,7 @@ export function Hero() {
     <section id="beranda" className="p-2 lg:px-4 lg:pt-0 lg:pb-4">
       <div className="relative flex flex-col gap-6 overflow-hidden rounded-[14px] bg-muted pt-23 pb-3 lg:h-[836px] lg:overflow-visible lg:rounded-none lg:p-0">
         <div className="relative z-10 px-4 lg:absolute lg:top-[276px] lg:left-10 lg:p-0 xl:left-18">
-          <h1 className="mt-3 text-hero-hp lg:mt-0 lg:text-hero">
+          <h1 className="mt-3 text-hero lg:mt-0">
             Pindah dari nota
             <br />
             ke <span className="text-moss">sistem.</span>
@@ -37,7 +37,7 @@ export function Hero() {
             Kami membuat website, sistem stok, dan absensi yang mengikuti cara kerja usaha Anda.
           </p>
           <div className="flex flex-col items-start gap-4 md:flex-row md:items-center md:gap-7">
-            <TombolWa pesan={PESAN.umum} className="w-full md:w-auto">
+            <TombolWa pesan={PESAN.umum}>
               Ngobrol lewat WhatsApp
             </TombolWa>
             <Button asChild variant="link" size="link">
